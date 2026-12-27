@@ -1,15 +1,17 @@
-Нүд амраах сануулагчийн анхны хувилбар.
+Урт завсарлага хүртэл үлдсэн хугацааг нүүр хуудас болон tray дүрсний тайлбарт харуулдаг болсон.
 
 ## Аль файлыг татах вэ
 
 | Систем | Файл |
 |---|---|
-| Windows, суулгах | `EyeOwl-Setup-1.0.0.exe` |
-| Windows, суулгахгүй ажиллуулах | `EyeOwl-Portable-1.0.0.exe` |
-| macOS, Apple Silicon (M1 ба түүнээс хойш) | `EyeOwl-1.0.0-arm64.dmg` |
-| macOS, Intel | `EyeOwl-1.0.0.dmg` |
+| Windows, суулгах | `EyeOwl-Setup-1.0.1.exe` |
+| Windows, суулгахгүй ажиллуулах | `EyeOwl-Portable-1.0.1.exe` |
+| macOS, Apple Silicon (M1 ба түүнээс хойш) | `EyeOwl-1.0.1-arm64.dmg` |
+| macOS, Intel | `EyeOwl-1.0.1.dmg` |
 | Ubuntu, Debian | `.deb` |
 | Бусад Linux | `.AppImage` |
+
+Өмнөх хувилбар дээрээс шууд суулгаж болно. Тохиргоо, статистик хэвээр үлдэнэ.
 
 ## Анх нээхэд
 
