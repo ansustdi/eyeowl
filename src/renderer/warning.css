@@ -1,0 +1,8 @@
+body { height: 100vh; padding: 16px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+#row { display: flex; gap: 14px; align-items: center; }
+#owl { width: 72px; flex: none; }
+#owl svg { display: block; }
+strong { display: block; font-size: 17px; }
+#left { color: var(--muted); font-variant-numeric: tabular-nums; }
+#buttons { display: flex; gap: 8px; }
+#buttons button { padding: 7px 12px; font-size: 14px; white-space: nowrap; }

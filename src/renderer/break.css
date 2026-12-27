@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; height: 100vh; overflow: hidden; color: #e8f3f2; user-select: none;
+  font-family: system-ui, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 50% 35%, #1c4a50, #0d1f26 70%);
+  animation: appear .5s ease-out;
+  transition: opacity .7s;
+}
+body.ending { opacity: 0; }
+body.quick { transition-duration: .18s; }
+@keyframes appear { from { opacity: 0; } }
+main {
+  height: 100%; padding: 4vh 6vw; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vh;
+}
+#kind { margin: 0; font-size: 18px; color: #a5c9c6; min-height: 1.4em; }
+#owl { width: min(38vh, 60vw); }
+#owl svg { display: block; width: 100%; }
+h1 { margin: 0; font-size: clamp(24px, 4.4vh, 48px); font-weight: 600; max-width: 22em; min-height: 2.5em; line-height: 1.25; text-wrap: balance; display: grid; place-items: center; }
+#timer { position: relative; width: 112px; height: 112px; display: grid; place-items: center; }
+#timer svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+#timer circle { fill: none; stroke: #ffffff22; stroke-width: 6; }
+#timer #ring { stroke: #f4a93d; stroke-linecap: round; stroke-dasharray: 1; }
+#left { font-size: 28px; font-variant-numeric: tabular-nums; }
+#buttons { display: flex; gap: 12px; min-height: 44px; }
+button {
+  font: inherit; font-size: 16px; padding: 10px 22px; border-radius: 10px; cursor: pointer;
+  color: #e8f3f2; background: #ffffff14; border: 1px solid #ffffff33;
+}
+button:hover { background: #ffffff26; }
+button:focus-visible { outline: 3px solid #f4a93d; outline-offset: 2px; }
