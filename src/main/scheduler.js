@@ -133,6 +133,12 @@ class Scheduler extends EventEmitter {
       : { type: 'short', remainingMs: short };
   }
 
+  /** The long break that follows a pending short one. A long break restarts the short timer, so nothing is known after it. */
+  later() {
+    if (this.next()?.type !== 'short' || !this.settings.long.enabled) return null;
+    return { type: 'long', remainingMs: Math.max(0, this.intervalMs('long') - this.elapsed.long) };
+  }
+
   #reset(type) {
     this.elapsed.short = 0;
     if (type === 'long') this.elapsed.long = 0;
@@ -256,6 +262,7 @@ class Scheduler extends EventEmitter {
       type: this.type,
       endsAt: this.phase === 'working' ? null : this.endsAt,
       next,
+      later: this.later(),
       intervalMs: next && this.intervalMs(next.type),
       pausedUntil: this.pausedUntil === Infinity ? 'forever' : this.pausedUntil,
       canSkip: this.canSkip,

@@ -160,7 +160,7 @@ const PAGES = {
       week.append(el('p', {}, t('home.empty')));
     }
     return [
-      el('section', { id: 'now' }, el('div', { id: 'status' }), buttons,
+      el('section', { id: 'now' }, el('div', {}, el('div', { id: 'status' }), el('div', { id: 'later' })), buttons,
         el('div', { id: 'bar' }, el('div'))),
       el('section', { id: 'tiles' },
         tile('home.compliance', stats.compliance === null ? '–' : `${stats.compliance}%`, 'home.complianceHint'),
@@ -257,8 +257,9 @@ const PAGES = {
 
 function renderStatus() {
   if (tab !== 'home') return;
-  const { snapshot: s, statusText } = state;
+  const { snapshot: s, statusText, laterText } = state;
   $('status').textContent = statusText;
+  $('later').textContent = laterText;
   const counting = ['working', 'warning'].includes(s.status) && s.next;
   $('bar').firstChild.style.transform = `scaleX(${counting ? 1 - s.next.remainingMs / s.intervalMs : 0})`;
 }

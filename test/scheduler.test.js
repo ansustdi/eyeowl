@@ -42,6 +42,16 @@ test('long break replaces the short break due at the same time', () => {
   assert.deepEqual(starts, [...Array(4).fill('break-start:short'), 'break-start:long']);
 });
 
+test('reports the long break that follows a short one', () => {
+  const h = setup();
+  h.run(5 * MIN);
+  assert.deepEqual(h.s.snapshot().later, { type: 'long', remainingMs: 45 * MIN * 1000 });
+  const longOnly = setup({ short: { enabled: false } });
+  assert.equal(longOnly.s.snapshot().later, null);
+  const shortOnly = setup({ long: { enabled: false } });
+  assert.equal(shortOnly.s.snapshot().later, null);
+});
+
 test('no warning when warnSec is 0', () => {
   const h = setup({ behavior: { warnSec: 0 } });
   h.run(10 * MIN);

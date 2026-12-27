@@ -179,6 +179,13 @@ function statusText(snap) {
   return t(`status.${snap.status}`);
 }
 
+function laterText(snap) {
+  if (!snap.later || !['working', 'warning'].includes(snap.status)) return '';
+  return t(`status.next.${snap.later.type}`, { time: formatLeft(snap.later.remainingMs) });
+}
+
+const trayTip = (snap) => ['EyeOwl', statusText(snap), laterText(snap)].filter(Boolean).join('\n');
+
 function trayImage(paused) {
   return path.join(ASSETS, `tray${paused ? '-paused' : ''}${IS_MAC ? 'Template' : ''}.png`);
 }
@@ -216,7 +223,7 @@ function refreshTray() {
     { label: t('tray.settings'), click: openSettings },
     { label: t('tray.quit'), enabled: !(inBreak && settings.behavior.strict), click: () => app.quit() },
   ]));
-  tray.setToolTip(`EyeOwl: ${statusText(snap)}`);
+  tray.setToolTip(trayTip(snap));
 }
 
 // ---------- commands ----------
@@ -268,6 +275,7 @@ function fullState() {
     settings,
     snapshot: scheduler.snapshot(),
     statusText: statusText(scheduler.snapshot()),
+    laterText: laterText(scheduler.snapshot()),
     stats: stats.summary(),
     strings: i18n.strings(lang()),
     lang: lang(),
@@ -346,9 +354,8 @@ function tick() {
     inHours: inWorkHours(settings.hours, new Date(now)),
   });
   const snap = scheduler.snapshot();
-  const text = statusText(snap);
-  tray?.setToolTip(`EyeOwl: ${text}`);
-  if (settingsWin?.isVisible()) send(settingsWin, 'tick', { snapshot: snap, statusText: text });
+  tray?.setToolTip(trayTip(snap));
+  if (settingsWin?.isVisible()) send(settingsWin, 'tick', { snapshot: snap, statusText: statusText(snap), laterText: laterText(snap) });
 }
 
 function setupScheduler() {
